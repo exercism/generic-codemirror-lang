@@ -2,6 +2,8 @@ import { parser } from "./syntax.grammar";
 import { LRLanguage, LanguageSupport } from "@codemirror/language";
 import { styleTags, tags as t } from "@lezer/highlight";
 
+export { parser };
+
 export const replace-this-with-the-track-slugLanguage = LRLanguage.define({
   name: "replace-this-with-the-track-slug",
   parser: parser.configure({

@@ -24,11 +24,11 @@ Keep them as they are, so that the website can load this package:
 
 ```ts
 import { EditorView, basicSetup } from "codemirror";
-import { replace-this-with-the-track-slug } from "@exercism/codemirror-lang-replace-this-with-the-track-slug";
+import { replaceThisWithTheTrackSlug } from "@exercism/codemirror-lang-replace-this-with-the-track-slug";
 
 new EditorView({
   doc: "// some code",
-  extensions: [basicSetup, replace-this-with-the-track-slug()],
+  extensions: [basicSetup, replaceThisWithTheTrackSlug()],
   parent: document.body,
 });
 ```

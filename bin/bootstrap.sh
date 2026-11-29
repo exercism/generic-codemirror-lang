@@ -5,6 +5,11 @@
 
 # Example:
 # LANGUAGE=Ruby SLUG=ruby bin/bootstrap.sh
+# LANGUAGE="Common Lisp" SLUG=common-lisp bin/bootstrap.sh
+#
+# The code names the language with a camelCase identifier made from the slug
+# (common-lisp becomes commonLisp). If the slug starts with a digit, set
+# IDENTIFIER as well, for example IDENTIFIER=eighth for 8th.
 
 set -euo pipefail
 
@@ -12,7 +17,7 @@ scriptname="${0}"
 
 help_and_exit() {
     echo >&2 "Create a CodeMirror grammar repository for a track."
-    echo >&2 "Usage: LANGUAGE=<language> SLUG=<slug> ${scriptname}"
+    echo >&2 "Usage: LANGUAGE=<language> SLUG=<slug> [IDENTIFIER=<camelCaseName>] ${scriptname}"
     exit 1
 }
 
@@ -24,12 +29,19 @@ required_tool() {
 }
 
 # If any required arguments is missing, print the usage and exit
-if [ -z "${LANGUAGE}" ] || [ -z "${SLUG}" ]; then
+if [ -z "${LANGUAGE:-}" ] || [ -z "${SLUG:-}" ]; then
     help_and_exit
 fi
 
 required_tool gh
 required_tool jq
+required_tool perl
+
+# common-lisp becomes commonLisp
+IDENTIFIER="${IDENTIFIER:-$(printf '%s' "${SLUG}" | perl -pe 's/-(\w)/\u$1/g')}"
+[[ "${IDENTIFIER}" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] ||
+    die "\"${IDENTIFIER}\" is not a valid identifier. Set IDENTIFIER to a camelCase name for the language."
+export LANGUAGE SLUG IDENTIFIER
 
 ORG="exercism"
 REPO="${ORG}/codemirror-lang-${SLUG}"
@@ -39,12 +51,10 @@ REPO_DIR=$(mktemp -d)
 cp -a . "${REPO_DIR}"
 cd "${REPO_DIR}" || die "Failed to cd to ${REPO_DIR}"
 
-for file in $(git grep --files-with-matches replace-this-with-the-track-slug); do
-    sed -i "s/replace-this-with-the-track-slug/${SLUG}/g" "${file}"
-done
-
-for file in $(git grep --files-with-matches replace-this-with-the-track-name); do
-    sed -i "s/replace-this-with-the-track-name/${LANGUAGE}/g" "${file}"
+# perl works the same on macOS and Linux, where sed -i differs. Reading the
+# values from the environment keeps characters such as / or + in a name safe.
+for file in $(git grep --files-with-matches -e replace-this-with-the-track -e replaceThisWithTheTrackSlug); do
+    perl -pi -e 's/replace-this-with-the-track-slug/$ENV{SLUG}/g; s/replace-this-with-the-track-name/$ENV{LANGUAGE}/g; s/replaceThisWithTheTrackSlug/$ENV{IDENTIFIER}/g' "${file}"
 done
 
 rm -rf bin

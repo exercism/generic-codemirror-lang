@@ -18,6 +18,9 @@ For example:
 LANGUAGE="Common Lisp" SLUG="common-lisp" bin/bootstrap.sh
 ```
 
+The code names the language with a camelCase version of the slug, so `common-lisp` becomes `commonLisp()`.
+If the slug starts with a digit, also set `IDENTIFIER` to a valid name, for example `IDENTIFIER="eighth"` for `8th`.
+
 The script:
 
 1. Creates the `exercism/codemirror-lang-<slug>` repository, with the track's name and slug in place of the placeholders.

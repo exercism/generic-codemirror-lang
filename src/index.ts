@@ -4,7 +4,7 @@ import { styleTags, tags as t } from "@lezer/highlight";
 
 export { parser };
 
-export const replace-this-with-the-track-slugLanguage = LRLanguage.define({
+export const replaceThisWithTheTrackSlugLanguage = LRLanguage.define({
   name: "replace-this-with-the-track-slug",
   parser: parser.configure({
     props: [
@@ -21,6 +21,6 @@ export const replace-this-with-the-track-slugLanguage = LRLanguage.define({
   },
 });
 
-export function replace-this-with-the-track-slug() {
-  return new LanguageSupport(replace-this-with-the-track-slugLanguage);
+export function replaceThisWithTheTrackSlug() {
+  return new LanguageSupport(replaceThisWithTheTrackSlugLanguage);
 }

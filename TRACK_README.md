@@ -2,10 +2,11 @@
 
 ![NPM Version](https://img.shields.io/npm/v/@exercism/codemirror-lang-replace-this-with-the-track-slug)
 
-This repo contains the grammar for the replace-this-with-the-track-name language.
-The repo comes with a tiny grammar that shows some basic grammar that you can tweak for your purposes.
+This repo contains the CodeMirror grammar for the replace-this-with-the-track-name language.
+It starts with a tiny grammar that you can adapt for your language.
 
-⚠️ To ensure that the package can be integrated on the Exercism website, don't change the packages' versions:
+⚠️ The Exercism website uses these versions of the shared packages.
+Keep them as they are, so that the website can load this package:
 
 ```json
 "@codemirror/language": "^6.10.1",
@@ -18,6 +19,19 @@ The repo comes with a tiny grammar that shows some basic grammar that you can tw
 - NPM: `npm install @exercism/codemirror-lang-replace-this-with-the-track-slug`
 - Yarn: `yarn add @exercism/codemirror-lang-replace-this-with-the-track-slug`
 - Bun: `bun add @exercism/codemirror-lang-replace-this-with-the-track-slug`
+
+## Usage
+
+```ts
+import { EditorView, basicSetup } from "codemirror";
+import { replaceThisWithTheTrackSlug } from "@exercism/codemirror-lang-replace-this-with-the-track-slug";
+
+new EditorView({
+  doc: "// some code",
+  extensions: [basicSetup, replaceThisWithTheTrackSlug()],
+  parent: document.body,
+});
+```
 
 ## Prerequisites
 
@@ -33,9 +47,8 @@ The repo comes with a tiny grammar that shows some basic grammar that you can tw
 
 ## Structure
 
-The repo's source files are defined in [TypeScript](https://www.typescriptlang.org/).
-
-The repo is structured as follows:
+The source files are written in [TypeScript](https://www.typescriptlang.org/).
+The repo is laid out like this:
 
 ```text
 .
@@ -49,28 +62,40 @@ The repo is structured as follows:
 │   └── grammar.test.ts (test file)
 ├── index.html (dev server file)
 ├── rollup.config.js (bundling config)
-├── tsconfig.json (typescript confif)
-└── vite.config.js (vite dev server config)
+├── tsconfig.json (TypeScript config)
+└── vite.config.js (Vite dev server config)
 ```
 
 ## Setup
 
-Run `bun install` to install all dependencies.
+Run `bun install` to install the dependencies.
+It also builds the package into `dist/`.
+
+## Building
+
+Run `bun run prepare` to build the package into `dist/`.
 
 ## Developing
 
-To help with development, run `bun run dev`.
-This will start a [Vite](https://vite.dev/) dev server (usually at http://localhost:5173/) that renders the `index.html` file.
-The `#editor` element gets populated with some sample source code of your choosing and then it will get transformed by the grammar defined in `src/syntax.grammar`.
-Any changes to the grammar will auto-refresh the dev server's rendered contents.
+Run `bun run dev` to start a [Vite](https://vite.dev/) dev server (usually at http://localhost:5173/).
+It renders `index.html`, which fills the `#editor` element with sample code and highlights it with the grammar in `src/syntax.grammar`.
+The page reloads whenever you change the grammar.
 
 ## Testing
 
-The `test/cases` directory contains the tests files.
-Run `bun test` to run these tests.
+The `test/cases` directory contains the test files.
+Run `bun run test` to build the package and run the tests.
+The tests use the built parser in `dist/`, so that grammars with external tokenizers work too.
 
-Note: test (case) files should be relatively small and focus on a single aspect of a grammar.
+Keep each test file small, and focus it on one part of the grammar.
 
 ## Publishing
 
-Run `bun publish` to publish the plugin to NPM.
+The `Publish` workflow publishes the package to npm when you push a version tag.
+To release a new version:
+
+1. Set the new `version` in `package.json` and merge that change.
+2. Tag the merge commit with `v` and the version (for example `v1.0.1`), and push the tag.
+
+The workflow checks that the tag matches the version, builds and tests the package, and then publishes it.
+It needs an `NPM_TOKEN` secret that can publish to the `@exercism` scope.

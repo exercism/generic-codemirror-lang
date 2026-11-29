@@ -1,9 +1,18 @@
 {
   "name": "@exercism/codemirror-lang-replace-this-with-the-track-slug",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "replace-this-with-the-track-name language support for CodeMirror",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exercism/codemirror-lang-replace-this-with-the-track-slug.git"
+  },
+  "homepage": "https://github.com/exercism/codemirror-lang-replace-this-with-the-track-slug#readme",
+  "bugs": {
+    "url": "https://github.com/exercism/codemirror-lang-replace-this-with-the-track-slug/issues"
+  },
   "scripts": {
-    "prepare": "bun run rollup -c",
+    "prepare": "bun --bun rollup -c",
+    "test": "bun run prepare && bun test",
     "dev": "vite"
   },
   "type": "module",
